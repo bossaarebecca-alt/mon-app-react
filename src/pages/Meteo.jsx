@@ -1,4 +1,6 @@
+// src/pages/Meteo.jsx
 import { useState } from 'react'
+import { STYLE_FOND_PAGE, STYLE_HERO_IMAGE, POLICE_TITRE, ambianceMeteo } from '../utils/theme'
 
 const meteoVilles = {
   paris: { ville: 'Paris', temp: '18°C', condition: 'Nuageux', emoji: '☁️' },
@@ -25,43 +27,91 @@ function Meteo() {
     }
   }
 
-  return (
-    <div style={{ padding: '2rem', maxWidth: '500px', margin: '0 auto', textAlign: 'center' }}>
-      <h1 style={{ color: '#E91E8C' }}>Météo</h1>
+  const ambiance = meteo ? ambianceMeteo(meteo.condition) : null
 
-      <div style={{ display: 'flex', gap: '8px', marginBottom: '1.5rem' }}>
-        <input
-          type="text"
-          value={recherche}
-          onChange={(e) => setRecherche(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && chercherMeteo()}
-          placeholder="Tape une ville..."
-          style={{
-            flex: 1, padding: '10px 14px', borderRadius: '8px',
-            border: '1px solid #ddd', fontSize: '0.95rem', outline: 'none'
-          }}
-        />
-        <button onClick={chercherMeteo} style={{
-          padding: '10px 20px', borderRadius: '8px', border: 'none',
-          background: '#E91E8C', color: 'white', cursor: 'pointer', fontWeight: 'bold'
-        }}>
-          Chercher
-        </button>
+  return (
+    <div style={STYLE_FOND_PAGE}>
+
+      {/* Header */}
+      <div style={{ ...STYLE_HERO_IMAGE, padding: '3.5rem 2rem', textAlign: 'center', color: 'white' }}>
+        <div style={{ fontSize: '2.6rem', marginBottom: '0.5rem' }}>🌤️</div>
+        <h1 style={{ fontFamily: POLICE_TITRE, fontSize: '1.9rem', fontWeight: 800, margin: 0 }}>
+          Météo
+        </h1>
       </div>
 
-      {erreur && <p style={{ color: '#E91E8C', fontSize: '0.9rem' }}>{erreur}</p>}
+      <div style={{ maxWidth: '460px', margin: '0 auto', padding: '2.2rem 1.5rem', textAlign: 'center' }}>
 
-      {meteo && (
-        <div style={{
-          background: 'white', borderRadius: '16px', padding: '2rem',
-          boxShadow: '0 4px 20px rgba(0,0,0,0.1)'
-        }}>
-          <div style={{ fontSize: '4rem' }}>{meteo.emoji}</div>
-          <h2 style={{ color: '#333', margin: '0.5rem 0' }}>{meteo.ville}</h2>
-          <p style={{ fontSize: '3rem', fontWeight: 'bold', color: '#E91E8C', margin: '0' }}>{meteo.temp}</p>
-          <p style={{ color: '#888', marginTop: '0.5rem' }}>{meteo.condition}</p>
+        <div style={{ display: 'flex', gap: '8px', marginBottom: '1.5rem' }}>
+          <input
+            type="text"
+            value={recherche}
+            onChange={(e) => setRecherche(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && chercherMeteo()}
+            placeholder="Tape une ville..."
+            style={{
+              flex: 1,
+              padding: '11px 15px',
+              borderRadius: '8px',
+              border: '1px solid #e5e5ec',
+              fontSize: '0.92rem',
+              outline: 'none',
+              fontFamily: 'inherit'
+            }}
+          />
+          <button onClick={chercherMeteo} style={{
+            padding: '11px 22px',
+            borderRadius: '8px',
+            border: 'none',
+            background: 'linear-gradient(135deg, #E91E8C, #6C3FC5)',
+            color: 'white',
+            cursor: 'pointer',
+            fontWeight: 700,
+            fontSize: '0.9rem'
+          }}>
+            Chercher
+          </button>
         </div>
-      )}
+
+        {erreur && (
+          <p style={{
+            color: '#E91E8C',
+            fontSize: '0.88rem',
+            background: 'rgba(255,255,255,0.9)',
+            padding: '10px 16px',
+            borderRadius: '8px'
+          }}>
+            {erreur}
+          </p>
+        )}
+
+        {meteo && (
+          <div style={{
+            background: ambiance.fond,
+            borderRadius: '16px',
+            padding: '2.2rem',
+            boxShadow: '0 4px 20px rgba(0,0,0,0.12)',
+            border: `2px solid ${ambiance.couleur}22`
+          }}>
+            <div style={{ fontSize: '4rem' }}>{meteo.emoji}</div>
+            <h2 style={{ fontFamily: POLICE_TITRE, color: '#1a1a2e', margin: '0.5rem 0', fontSize: '1.3rem' }}>
+              {meteo.ville}
+            </h2>
+            <p style={{ fontSize: '3rem', fontWeight: 800, color: ambiance.couleur, margin: 0, fontFamily: POLICE_TITRE }}>
+              {meteo.temp}
+            </p>
+            <p style={{ color: '#787888', marginTop: '0.5rem', fontWeight: 600 }}>
+              {meteo.condition}
+            </p>
+          </div>
+        )}
+
+        {!meteo && !erreur && (
+          <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.88rem' }}>
+            Essaie : Paris, Lomé, Londres, Tokyo ou New York
+          </p>
+        )}
+      </div>
     </div>
   )
 }
