@@ -5,12 +5,26 @@ import Icone from '../components/Icones'
 import Pied from '../components/Pied'
 import { ambianceMeteo } from '../utils/theme'
 
-const meteoVilles = {
-  paris: { ville: 'Paris', temp: '18°C', condition: 'Nuageux' },
-  lome: { ville: 'Lomé', temp: '32°C', condition: 'Ensoleillé' },
-  london: { ville: 'Londres', temp: '12°C', condition: 'Pluvieux' },
-  tokyo: { ville: 'Tokyo', temp: '22°C', condition: 'Partiellement nuageux' },
-  newyork: { ville: 'New York', temp: '15°C', condition: 'Venteux' },
+// Données d'exemple. « noms » : les mots que l'on peut taper pour trouver la ville
+// (sans accents ni espaces : « Lomé », « lome » et « Togo » trouvent tous Lomé).
+const villes = [
+  { ville: 'Lomé', noms: ['lome', 'togo'], temp: '32°C', condition: 'Ensoleillé' },
+  { ville: "N'Djamena", noms: ['ndjamena', 'tchad', 'chad'], temp: '36°C', condition: 'Ensoleillé' },
+  { ville: 'Abidjan', noms: ['abidjan', 'cotedivoire'], temp: '31°C', condition: 'Partiellement nuageux' },
+  { ville: 'Accra', noms: ['accra', 'ghana'], temp: '30°C', condition: 'Nuageux' },
+  { ville: 'Paris', noms: ['paris', 'france'], temp: '18°C', condition: 'Nuageux' },
+  { ville: 'Londres', noms: ['londres', 'london'], temp: '12°C', condition: 'Pluvieux' },
+  { ville: 'Tokyo', noms: ['tokyo', 'japon'], temp: '22°C', condition: 'Partiellement nuageux' },
+  { ville: 'New York', noms: ['newyork', 'nyc'], temp: '15°C', condition: 'Venteux' },
+]
+
+// Met le texte en minuscules, enlève les accents, les espaces et les apostrophes
+function normaliser(texte) {
+  return texte
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z]/g, '')
 }
 
 function Meteo() {
@@ -19,14 +33,14 @@ function Meteo() {
   const [erreur, setErreur] = useState('')
 
   function chercherMeteo(texte = recherche) {
-    const cle = texte.toLowerCase().replace(/\s/g, '')
-    const resultat = meteoVilles[cle]
+    const cle = normaliser(texte)
+    const resultat = villes.find(v => v.noms.includes(cle))
     if (resultat) {
       setMeteo(resultat)
       setErreur('')
     } else {
       setMeteo(null)
-      setErreur('Ville non trouvée. Essaie : Paris, Lomé, Londres, Tokyo, New York')
+      setErreur("Ville non trouvée. Essaie : Lomé, N'Djamena (Tchad), Abidjan, Accra, Paris, Londres, Tokyo, New York")
     }
   }
 
@@ -45,14 +59,14 @@ function Meteo() {
               value={recherche}
               onChange={(e) => setRecherche(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && chercherMeteo()}
-              placeholder="Tape une ville..."
+              placeholder="Tape une ville ou un pays..."
               className="champ"
             />
             <button onClick={() => chercherMeteo()} className="btn btn-turquoise">Chercher</button>
           </div>
 
           <div className="filtres">
-            {Object.values(meteoVilles).map(v => (
+            {villes.map(v => (
               <button
                 key={v.ville}
                 className={'filtre' + (meteo?.ville === v.ville ? ' actif' : '')}
