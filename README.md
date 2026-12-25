@@ -1,16 +1,21 @@
-# React + Vite
+# Rebecca App — Todo List, Météo et Blagues
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application multi-pages en **React** : une todo list, une météo, un générateur de blagues et une page de présentation.
 
-Currently, two official plugins are available:
+> Projet d'entraînement de **BOSSA'A Rebecca**, étudiante en 3ème année de Licence en informatique (ESAG-NDE, Lomé, Togo).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Fonctionnalités
+- Page de couverture et page d'accueil de présentation
+- **Todo List** : ajout, complétion, suppression et barre de progression
+- **Météo** : recherche de villes (données d'exemple, pas de temps réel)
+- **Blagues** : une blague aléatoire via l'API publique official-joke-api
+- Design bleu marine avec cartes flottantes et arrière-plan lumineux
 
-## React Compiler
+## Technologies
+React 19 • Vite • React Router
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Lancer le projet
+```bash
+npm install
+npm run dev
+```
